@@ -4,7 +4,12 @@ import './index.css'
 import App from './App.tsx'
 import { CssBaseline, type ThemeOptions } from '@mui/material';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
+import { Provider } from 'react-redux'
+//Aqui solo añadi el privider
 
+
+import { store } from '../../login/src/store/index.ts';
+//tambien tomo el index del store
 
 export const themeOptions: ThemeOptions = {
   palette: {
@@ -31,7 +36,10 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ThemeProvider theme={theme}>
     <CssBaseline/>
+          {/*Tambien lo añado aqui, para que se aplique en el codigo */}
+      <Provider store={store}>
     <App />
+          </Provider>
     </ThemeProvider>
   </StrictMode>,
 )

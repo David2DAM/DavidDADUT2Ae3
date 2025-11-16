@@ -9,6 +9,7 @@ const router = createBrowserRouter([
   {
   path: '/',
   errorElement: <ErrorPage/>,
+  //La pagina del error TIENE que ir aqui si no da errores y no funciona, llevo mas tiempo aqui del que me gustaria admitir
   children: [
   {
     index: true,

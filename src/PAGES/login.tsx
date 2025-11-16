@@ -6,6 +6,10 @@ import CheckIcon from '@mui/icons-material/Check';
 import { useState,useEffect  } from 'react';
 import { useNavigate } from 'react-router-dom'
 
+//Importamos el useDispatch del react-redux
+import { useDispatch} from 'react-redux'
+//Importamos las acciones que están en el fichero authSlice.ts
+import { authActions } from "../store/authSlice";
 
 function Login() {
 
@@ -22,8 +26,9 @@ function Login() {
   //asi dando la respuesta correspondiente por pantalla
 
   const navigate = useNavigate()
+  const dispatch = useDispatch()
 
-
+      
   const handleSubmit=(e:any)=>{
     e.preventDefault()
     if(usr === usuario && psswd===contraseña){
@@ -36,7 +41,13 @@ function Login() {
     //Esto atraves de navigate  
       useEffect(() => {
     if (login === "success") {
-      navigate("/home")
+
+        dispatch(authActions.login({
+        name: usuario, //data.user es el nombre de usuario que ha ingresado el usuario
+        rol: "administrador"
+        }))
+      
+        navigate("/home")
     }
   })
   //Busque para como hacer uso del navigate por que en la tarea no se especifica, queria ponerlo justo despues de la 
